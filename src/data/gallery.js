@@ -19,3 +19,11 @@ export const barberoGalleryHeading = {
 };
 
 export const barberoGalleryImages = [gallery1, gallery2, gallery3, gallery4, gallery5];
+
+export const barberoGalleryDimensions = [
+    [1920, 1280],
+    [1280, 1800],
+    [1920, 1280],
+    [1920, 1280],
+    [1920, 1280],
+];

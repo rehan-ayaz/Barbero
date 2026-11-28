@@ -1,10 +1,12 @@
-import { barberoGalleryHeading, barberoGalleryImages } from '../../data/gallery';
+import { barberoGalleryDimensions, barberoGalleryHeading, barberoGalleryImages } from '../../data/gallery';
 import { BarberoSectionHeading } from '../common/SectionHeading';
 
-function BarberoGalleryCard({ image }) {
+function BarberoGalleryCard({ image, index }) {
+    const label = `Barbero signature grooming style ${index + 1}`;
+    const [width, height] = barberoGalleryDimensions[index] ?? [1920, 1280];
     return (
         <div className="col-md-4 col-sm-6 col-12 barbero-item">
-            <a href={image} className="barbero-image-popup d-block barbero-hover">
+            <a href={image} className="barbero-image-popup d-block barbero-hover" aria-label={`View ${label}`}>
                 <div className="barbero-relative overflow-hidden rounded-1">
                     <div className="barbero-absolute start-0 w-100 barbero-hover-op-1 p-5 barbero-abs-middle barbero-z-2 text-center text-white barbero-z-3">
                         View
@@ -15,8 +17,11 @@ function BarberoGalleryCard({ image }) {
                             src={image}
                             className="w-100 wow barbero-scale-in"
                             data-wow-duration="1.2s"
-                            alt=""
-                            loading="eager"
+                            alt={label}
+                            width={width}
+                            height={height}
+                            loading="lazy"
+                            decoding="async"
                         />
                     </div>
                 </div>
@@ -46,8 +51,8 @@ export function BarberoGallerySection({ home = false }) {
                     </>
                 )}
                 <div id="gallery" className="row g-4 wow fadeIn" data-wow-delay=".3s">
-                    {barberoGalleryImages.map((image) => (
-                        <BarberoGalleryCard key={image} image={image} />
+                    {barberoGalleryImages.map((image, index) => (
+                        <BarberoGalleryCard key={image} image={image} index={index} />
                     ))}
                 </div>
             </div>

@@ -237,9 +237,10 @@ function barberoInitDatePickers() {
 
 function barberoInitTimePickers() {
     const HOURS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
-    const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
+    const MINUTE_SLOTS = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'));
     const PERIODS = ['AM', 'PM'];
     const DEFAULT_TIME = { hour: '10', minute: '00', period: 'AM' };
+    const stepMinuteValue = (minute, delta) => String((Number(minute) + delta + 60) % 60).padStart(2, '0');
 
     document.querySelectorAll('[data-barbero-timepicker]').forEach(root => {
         const input = root.querySelector('input');
@@ -271,23 +272,58 @@ function barberoInitTimePickers() {
                     preview.textContent = fmt(active);
                     header.append(title, preview);
 
-                    const labels = document.createElement('div');
-                    labels.className = 'barbero-timepicker-labels';
-                    ['Hr', 'Min', 'AM/PM'].forEach(text => {
-                        const el = document.createElement('div');
-                        el.className = 'barbero-timepicker-label';
-                        el.textContent = text;
-                        labels.appendChild(el);
-                    });
+                    const sections = document.createElement('div');
+                    sections.className = 'barbero-timepicker-sections';
+                    const groups = [
+                        { part: 'hour', label: 'Hour', items: HOURS, cls: 'barbero-timepicker-grid' },
+                        { part: 'minute', label: 'Minute', items: MINUTE_SLOTS, cls: 'barbero-timepicker-grid', stepper: true },
+                        { part: 'period', label: 'Period', items: PERIODS, cls: 'barbero-timepicker-grid barbero-timepicker-grid--period' },
+                    ];
 
-                    const cols = document.createElement('div');
-                    cols.className = 'barbero-timepicker-columns';
-                    const makeColumn = (items, part) => {
-                        const col = document.createElement('div');
-                        col.className = 'barbero-timepicker-column';
+                    groups.forEach(({ part, label, items, cls, stepper }) => {
+                        const sec = document.createElement('div');
+                        sec.className = 'barbero-timepicker-section';
+
+                        const secHead = document.createElement('div');
+                        secHead.className = 'barbero-timepicker-section-header';
+                        const lbl = document.createElement('div');
+                        lbl.className = 'barbero-timepicker-label';
+                        lbl.textContent = label;
+                        secHead.appendChild(lbl);
+
+                        if (stepper) {
+                            const stepperWrap = document.createElement('div');
+                            stepperWrap.className = 'barbero-timepicker-stepper';
+                            [
+                                { delta: -1, text: '−', aria: 'Decrease minute' },
+                                { delta: 1, text: '+', aria: 'Increase minute' },
+                            ].forEach(({ delta, text, aria }) => {
+                                const stepBtn = document.createElement('button');
+                                stepBtn.type = 'button';
+                                stepBtn.className = 'barbero-timepicker-step';
+                                stepBtn.setAttribute('aria-label', aria);
+                                stepBtn.textContent = text;
+                                stepBtn.addEventListener('click', () => {
+                                    const base = selected ?? DEFAULT_TIME;
+                                    selected = { ...base, minute: stepMinuteValue(base.minute, delta) };
+                                    input.value = fmt(selected);
+                                    input.classList.remove('barbero-error-input');
+                                    render();
+                                });
+                                stepperWrap.appendChild(stepBtn);
+                            });
+                            secHead.appendChild(stepperWrap);
+                        }
+
+                        const grid = document.createElement('div');
+                        grid.className = cls;
+                        grid.setAttribute('role', 'listbox');
+                        grid.setAttribute('aria-label', label);
                         items.forEach(val => {
                             const btn = document.createElement('button');
                             btn.type = 'button';
+                            btn.setAttribute('role', 'option');
+                            btn.setAttribute('aria-selected', String(active[part] === val));
                             btn.className = 'barbero-timepicker-option';
                             if (active[part] === val) btn.classList.add('barbero-timepicker-option--selected');
                             btn.textContent = val;
@@ -297,11 +333,12 @@ function barberoInitTimePickers() {
                                 input.classList.remove('barbero-error-input');
                                 render();
                             });
-                            col.appendChild(btn);
+                            grid.appendChild(btn);
                         });
-                        return col;
-                    };
-                    cols.append(makeColumn(HOURS, 'hour'), makeColumn(MINUTES, 'minute'), makeColumn(PERIODS, 'period'));
+
+                        sec.append(secHead, grid);
+                        sections.appendChild(sec);
+                    });
 
                     const footer = document.createElement('div');
                     footer.className = 'barbero-picker-footer';
@@ -324,7 +361,7 @@ function barberoInitTimePickers() {
                     });
                     footer.append(clearBtn, doneBtn);
 
-                    popover.append(header, labels, cols, footer);
+                    popover.append(header, sections, footer);
                 }
 
                 render();
@@ -339,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
     barberoInitReviewsCarousel();
     barberoInitDatePickers();
     barberoInitTimePickers();
-    document.querySelectorAll('[data-barbero-form]').forEach(form => {
+    document.querySelectorAll('[data-barbero-form], [data-barbero-newsletter]').forEach(form => {
         form.setAttribute('novalidate', '');
         form.addEventListener('submit', window.barberoSubmitForm);
         form.querySelectorAll('input, select, textarea').forEach(field => {

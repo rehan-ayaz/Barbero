@@ -20,7 +20,10 @@ export function BarberoLocationSection() {
                                             src={pinImage}
                                             className="barbero-w-200px mb-4"
                                             alt={pinAlt}
-                                            loading="eager"
+                                            width={200}
+                                            height={200}
+                                            loading="lazy"
+                                            decoding="async"
                                         />
                                         <h2 className="mb-3">{title}</h2>
                                         <BarberoContactDetails variant="location" />
@@ -31,7 +34,7 @@ export function BarberoLocationSection() {
                     </div>
                 </div>
             </div>
-            <img src={background} className="jarallax-img" alt="" loading="eager" />
+            <img src={background} className="jarallax-img" alt="" width={2000} height={1121} loading="lazy" decoding="async" />
         </section>
     );
 }

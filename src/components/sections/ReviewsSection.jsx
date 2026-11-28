@@ -11,14 +11,23 @@ function BarberoReviewCard({ quote, image, person, service }) {
                     <h3 className="mb-4 barbero-lh-1-4 barbero-fs-40 barbero-fs-sm-8vw">{quote}</h3>
                     <div className="border-bottom mb-4" />
                     <div className="d-flex align-items-center">
-                        <img className="barbero-w-90px barbero-circle me-3" src={image} alt="" loading="eager" />
+                        <img
+                            className="barbero-w-90px barbero-circle me-3"
+                            src={image}
+                            alt={`${person} portrait`}
+                            width={90}
+                            height={90}
+                            loading="eager"
+                            decoding="async"
+                            fetchPriority="low"
+                        />
                         <div className="mt-2">
                             <div className="text-white barbero-fw-600">{person}</div>
                             <small>{service}</small>
                             <div className="barbero-rating barbero-xs-hide">
                                 <span className="barbero-d-stars">
                                     {[0, 1, 2, 3, 4].map((star) => (
-                                        <i key={star} className="fa fa-star" />
+                                        <i key={star} className="fa-solid fa-star" />
                                     ))}
                                 </span>{' '}
                                 <span className="ms-2 text-white">5.0</span>

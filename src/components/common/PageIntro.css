@@ -23,7 +23,8 @@
 }
 .barbero-crumb li:after {
     color: var(--breadcrumb-separator-color);
-    font-family: 'FontAwesome';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
     content: '\f054';
     font-size: var(--breadcrumb-separator-font-size);
     margin: 0 10px 0 10px;

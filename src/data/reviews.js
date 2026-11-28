@@ -7,7 +7,7 @@ import review5 from '../assets/images/testimonial/5.webp';
 import review6 from '../assets/images/testimonial/6.webp';
 
 export const barberoReviewsIntro = {
-    label: 'What They Says',
+    label: 'What They Say',
     title: 'Reviews',
 };
 
@@ -50,10 +50,10 @@ export const barberoReviews = [
         service: 'Classic Cut',
     },
     {
-        id: 'james-wilson-beard',
+        id: 'noah-bennett-beard',
         quote: 'Great atmosphere, skilled barbers, and an even better cut. Barbero has become my go-to place for a proper haircut, and the experience is always worth the visit.',
         image: review6,
-        person: 'James Wilson',
+        person: 'Noah Bennett',
         service: 'Beard Trim',
     },
 ];

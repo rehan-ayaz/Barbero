@@ -110,6 +110,34 @@
     }
 }
 
+@media (max-width: 767.98px) {
+    #section-reviews.barbero-reviews-section {
+        min-height: auto;
+        padding: 56px 0;
+    }
+
+    .barbero-reviews-slide .icofont-quote-right.barbero-fs-48 {
+        font-size: 32px;
+        margin-bottom: 12px !important;
+    }
+
+    .barbero-reviews-slide h3.barbero-fs-40 {
+        font-size: clamp(20px, 5.4vw, 24px);
+        line-height: 1.45;
+        margin-bottom: 18px !important;
+    }
+
+    .barbero-reviews-slide .barbero-w-90px {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+    }
+
+    .barbero-reviews-controls {
+        margin-top: 26px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .barbero-reviews-track,
     .barbero-reviews-nav,

@@ -26,7 +26,15 @@ export function BarberoTimelineSection() {
                                         <p>{description}</p>
                                     </div>
                                     <div className="col-lg-5">
-                                        <img src={image} className="w-100" alt="" loading="eager" />
+                                        <img
+                                            src={image}
+                                            className="w-100"
+                                            alt={`${year} - ${title}`}
+                                            width={1000}
+                                            height={1000}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </div>
                                 </div>
                             </div>

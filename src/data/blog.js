@@ -123,7 +123,7 @@ export const barberoComments = [
     {
         id: 'michael-carter',
         author: 'Michael Carter',
-        date: '2 days ago',
+        date: '3 days ago',
         avatar: avatar1,
         text: 'I never really paid attention to how often I wash my hair. The tips about choosing the right shampoo and keeping the scalp clean were really helpful.',
         replies: [
@@ -139,23 +139,23 @@ export const barberoComments = [
     {
         id: 'daniel-brooks',
         author: 'Daniel Brooks',
-        date: '2 days ago',
+        date: 'Yesterday',
         avatar: avatar3,
         text: 'The reminder about heat styling is important. I use a hair dryer almost every day and never thought much about the temperature.',
         replies: [
             {
                 id: 'alex-turner',
                 author: 'Alex Turner',
-                date: '2 days ago',
+                date: '18 hours ago',
                 avatar: avatar4,
                 text: 'Great article. Finding the right styling product really does make a difference, especially for textured hair.',
             },
         ],
     },
     {
-        id: 'james-wilson',
-        author: 'James Wilson',
-        date: '2 days ago',
+        id: 'oliver-grant',
+        author: 'Oliver Grant',
+        date: '5 days ago',
         avatar: avatar5,
         text: 'Simple and practical tips. I especially like the idea of keeping the routine consistent instead of using too many products.',
         replies: [],

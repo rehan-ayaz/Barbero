@@ -24,10 +24,25 @@ function barberoPermalinkRedirects() {
     };
 }
 
+function barberoCanonicalLink() {
+    return {
+        name: 'barbero-canonical-link',
+        transformIndexHtml: {
+            order: 'post',
+            handler(html) {
+                const match = html.match(/data-barbero-page="([^"]+)"/);
+                if (!match) return html;
+                const canonical = barberoRoutes.find((r) => r.id === match[1])?.path ?? '/';
+                return html.replace('</head>', `    <link rel="canonical" href="${canonical}">\n</head>`);
+            },
+        },
+    };
+}
+
 export default defineConfig({
     appType: 'mpa',
     base: '/',
-    plugins: [barberoPermalinkRedirects()],
+    plugins: [barberoPermalinkRedirects(), barberoCanonicalLink()],
     esbuild: {
         jsx: 'automatic',
     },

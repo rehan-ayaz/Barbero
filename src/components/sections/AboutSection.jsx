@@ -14,8 +14,11 @@ export function BarberoAboutSection({ home = false }) {
                                 src={image}
                                 className="barbero-relative barbero-z-2 rounded-1 w-100 wow barbero-scale-in"
                                 data-wow-duration="1.2s"
-                                alt=""
-                                loading="eager"
+                                alt="Barber styling a client inside the Barbero studio"
+                                width={1000}
+                                height={1350}
+                                loading="lazy"
+                                decoding="async"
                             />
                         </div>
                     </div>
@@ -41,7 +44,15 @@ export function BarberoAboutSection({ home = false }) {
                                     data-text={circleText}
                                 />
                                 <div className="barbero-abs barbero-abs-centered ms-4 barbero-sm-hide">
-                                    <img src={logoIcon} className="barbero-w-100px" alt="" loading="eager" />
+                                    <img
+                                        src={logoIcon}
+                                        className="barbero-w-100px"
+                                        alt=""
+                                        width={100}
+                                        height={100}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
                                 </div>
                             </div>
                         </div>

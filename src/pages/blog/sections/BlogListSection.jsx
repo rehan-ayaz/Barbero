@@ -13,7 +13,15 @@ function BarberoBlogCard({ day, month, image, category, title, href }) {
                         <span>{month}</span>
                     </div>
                 </div>
-                <img src={image} className="w-100 barbero-hover-scale-1-1" alt="" loading="eager" />
+                <img
+                    src={image}
+                    className="w-100 barbero-hover-scale-1-1"
+                    alt={title}
+                    width={1254}
+                    height={1254}
+                    loading="lazy"
+                    decoding="async"
+                />
                 <div className="barbero-absolute start-0 bottom-0 barbero-p-40 barbero-z-2 col-lg-10">
                     <div className="barbero-bg-color rounded-1 p-0 px-2 d-inline-block mb-3">{category}</div>
                     <h3>{title}</h3>
@@ -25,15 +33,23 @@ function BarberoBlogCard({ day, month, image, category, title, href }) {
 }
 
 function BarberoBlogPagination() {
+    const handleDisabledClick = (event) => event.preventDefault();
+
     return (
         <div className="col-lg-12 pt-4 text-center">
             <div className="d-inline-block">
-                <nav aria-label="Page navigation example">
+                <nav aria-label="Blog pagination">
                     <ul className="pagination">
                         <li className="page-item">
-                            <a className="page-link" href={blogPath} aria-disabled="true" aria-label="Previous">
+                            <a
+                                className="page-link"
+                                href={blogPath}
+                                aria-disabled="true"
+                                aria-label="Previous"
+                                onClick={handleDisabledClick}
+                            >
                                 <span aria-hidden="true">
-                                    <i className="fa fa-chevron-left" />
+                                    <i className="fa-solid fa-chevron-left" />
                                 </span>
                             </a>
                         </li>
@@ -49,6 +65,7 @@ function BarberoBlogPagination() {
                                         className="page-link"
                                         href={blogPath}
                                         aria-disabled={active ? undefined : 'true'}
+                                        onClick={active ? undefined : handleDisabledClick}
                                     >
                                         {pageNumber}
                                     </a>
@@ -56,9 +73,15 @@ function BarberoBlogPagination() {
                             );
                         })}
                         <li className="page-item">
-                            <a className="page-link" href={blogPath} aria-disabled="true" aria-label="Next">
+                            <a
+                                className="page-link"
+                                href={blogPath}
+                                aria-disabled="true"
+                                aria-label="Next"
+                                onClick={handleDisabledClick}
+                            >
                                 <span aria-hidden="true">
-                                    <i className="fa fa-chevron-right" />
+                                    <i className="fa-solid fa-chevron-right" />
                                 </span>
                             </a>
                         </li>

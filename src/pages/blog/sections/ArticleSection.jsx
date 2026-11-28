@@ -1,5 +1,6 @@
 import {
     barberoArticleContent,
+    barberoArticleIntro,
     barberoComments,
     barberoPopularTags,
     barberoRelatedPosts,
@@ -83,7 +84,7 @@ function BarberoCommentItem({ author, date, avatar, text, replies = [] }) {
     return (
         <li>
             <div className="barbero-avatar">
-                <img src={avatar} alt="" loading="eager" />
+                <img src={avatar} alt={`${author} avatar`} width={500} height={500} loading="lazy" decoding="async" />
             </div>
             <div className="barbero-comment-info">
                 <span className="barbero-comment-name">{author}</span>{' '}
@@ -106,9 +107,11 @@ function BarberoCommentItem({ author, date, avatar, text, replies = [] }) {
 }
 
 function BarberoComments() {
+    const totalComments = barberoComments.reduce((count, comment) => count + 1 + (comment.replies?.length ?? 0), 0);
+
     return (
         <div id="blog-comment">
-            <h4>Comments (5)</h4>
+            <h4>Comments ({totalComments})</h4>
             <div className="barbero-spacer-half" />
             <ol>
                 {barberoComments.map((comment) => (
@@ -131,8 +134,11 @@ function BarberoArticleSidebar() {
                         <img
                             src={image}
                             className="barbero-w-70px barbero-abs rounded-2"
-                            alt=""
-                            loading="eager"
+                            alt={title}
+                            width={70}
+                            height={70}
+                            loading="lazy"
+                            decoding="async"
                         />
                         <div className="barbero-ms-90px">
                             <h4 className="barbero-hs-5 mb-0">
@@ -173,7 +179,15 @@ export function BarberoArticleSection() {
                     <div className="col-lg-8">
                         <div className="barbero-blog-read">
                             <p>{leadParagraph}</p>
-                            <img src={coverImage} className="w-100 mb-4 rounded-1" alt="" loading="eager" />
+                            <img
+                                src={coverImage}
+                                className="w-100 mb-4 rounded-1"
+                                alt={barberoArticleIntro.title}
+                                width={1254}
+                                height={1254}
+                                loading="eager"
+                                decoding="async"
+                            />
                             <ol className="barbero-ol-style-1">
                                 {steps.map(({ title, text }) => (
                                     <li key={title}>

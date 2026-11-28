@@ -1,16 +1,38 @@
 .barbero-fixed-content-wrapper {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    inset: auto;
     width: 100%;
-    height: 100%;
+    min-height: 760px;
+    padding: 96px 0;
+    display: flex;
+    align-items: center;
     z-index: 5;
 }
 
 .barbero-fixed-content {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
     width: 100%;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+section.barbero-mh-1000 {
+    min-height: 760px;
+}
+
+@media only screen and (max-width: 991.98px) {
+    .barbero-fixed-content-wrapper {
+        min-height: 540px;
+        padding: 72px 0;
+    }
+
+    section.barbero-mh-1000 {
+        min-height: 540px;
+    }
 }
 
 .barbero-testimonials-horizontal {

@@ -1,64 +1,63 @@
 (() => {
     function barberoInitHeader() {
         const header = document.querySelector('.barbero-header');
-        const menuButton = document.querySelector('#menu-btn');
-        const mobile = window.matchMedia('(max-width: 992px)');
-        let menuOpen = false;
+        const mobile = window.matchMedia('(max-width: 991.98px)');
 
-        function barberoSetMenu(open) {
-            menuOpen = open;
-            menuButton.classList.toggle('barbero-menu-open', open);
-            menuButton.setAttribute('aria-expanded', String(open));
-            header.style.height = open ? window.innerHeight + 'px' : '';
+        function barberoIsMobileMenuOpen() {
+            return Boolean(document.querySelector('.barbero-mobile-nav[open]'));
         }
 
         function barberoResizeHeader() {
             header.classList.toggle('barbero-header-mobile', mobile.matches);
             header.classList.toggle('barbero-smaller', !mobile.matches && window.scrollY > 0);
-            barberoSetMenu(mobile.matches && menuOpen);
         }
-
-        menuButton.addEventListener('click', () => barberoSetMenu(!menuOpen));
-        menuButton.addEventListener('keydown', event => {
-            if (event.key === ' ' || event.key === 'Enter') {
-                event.preventDefault();
-                menuButton.click();
-            }
-        });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && menuOpen) {
-                barberoSetMenu(false);
-                menuButton.focus();
-            }
-        });
-        window.addEventListener('resize', barberoResizeHeader);
-        barberoResizeHeader();
 
         const indicators = document.querySelectorAll('.barbero-show-on-scroll');
         const scrollbar = document.querySelector('.barbero-scrollbar-v');
         let previousScroll = window.scrollY;
         let indicatorsShown = false;
-        function barberoUpdateScroll() {
+        let scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        let scrollRaf = 0;
+
+        function barberoRefreshScrollBounds() {
+            barberoResizeHeader();
+            scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        }
+
+        function barberoApplyScroll() {
+            scrollRaf = 0;
             const scroll = window.scrollY;
             header.classList.toggle('barbero-smaller', !mobile.matches && scroll > 0);
             if (scroll !== previousScroll) {
                 if (scroll < previousScroll) header.classList.remove('barbero-scroll-down');
-                if (scroll > previousScroll && scroll > 80 && !menuOpen) {
+                if (scroll > previousScroll && scroll > 80 && !barberoIsMobileMenuOpen()) {
                     header.classList.add('barbero-scroll-down');
                 }
                 previousScroll = scroll;
             }
             if (scroll > 100) indicatorsShown = true;
+            const isDark = document.body.classList.contains('barbero-dark-scheme');
             indicators.forEach(indicator => {
                 indicator.classList.toggle('barbero-is-visible', scroll > 100);
                 indicator.classList.toggle('barbero-is-hidden', indicatorsShown && scroll <= 100);
-                indicator.classList.toggle('barbero-dark', document.body.classList.contains('barbero-dark-scheme'));
+                indicator.classList.toggle('barbero-dark', isDark);
             });
-            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            scrollbar.style.height = (scrollable > 0 ? 100 * scroll / scrollable : 0) + 'px';
+            if (scrollbar) {
+                scrollbar.style.height = (scrollableHeight > 0 ? 100 * scroll / scrollableHeight : 0) + 'px';
+            }
         }
+
+        function barberoUpdateScroll() {
+            if (!scrollRaf) {
+                scrollRaf = window.requestAnimationFrame(barberoApplyScroll);
+            }
+        }
+
+        window.addEventListener('resize', barberoRefreshScrollBounds, { passive: true });
+        window.addEventListener('load', barberoRefreshScrollBounds, { once: true });
         window.addEventListener('scroll', barberoUpdateScroll, { passive: true });
-        barberoUpdateScroll();
+        barberoRefreshScrollBounds();
+        barberoApplyScroll();
     }
 
     function barberoInitMotion() {
@@ -84,6 +83,17 @@
             if (document.readyState === 'complete') barberoRestoreAnchor();
             else window.addEventListener('load', barberoRestoreAnchor, { once: true });
         }
+        function barberoScrollToTop() {
+            if (window.location.hash === '#top') {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            lenis.scrollTo(0, {
+                immediate: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            });
+        }
+        document.querySelectorAll('[data-barbero-scroll-top]').forEach(button => {
+            button.addEventListener('click', barberoScrollToTop);
+        });
         document.querySelectorAll('a[href^="#"]:not([aria-disabled])').forEach(link => {
             const hash = link.getAttribute('href');
             const target = document.getElementById(hash.slice(1));
@@ -92,8 +102,12 @@
             link.addEventListener('click', event => {
                 if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
+                if (hash === '#top') {
+                    barberoScrollToTop();
+                    return;
+                }
                 if (window.location.hash !== hash) window.history.pushState(null, '', hash);
-                lenis.scrollTo(hash === '#top' ? 0 : target, {
+                lenis.scrollTo(target, {
                     immediate: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
                 });
             });
@@ -163,23 +177,11 @@
 
     function barberoInitSite() {
         const loader = document.querySelector('#de-loader');
-        const spinner = document.createElement('div');
-        spinner.className = 'barbero-lds-roller';
-        spinner.append(...Array.from({ length: 8 }, () => document.createElement('div')));
-        loader.append(spinner);
-        function barberoHideLoader() {
-            window.jQuery(loader).fadeOut(500);
-        }
-        if (document.readyState === 'complete') barberoHideLoader();
-        else window.addEventListener('load', barberoHideLoader, { once: true });
+        if (loader) loader.remove();
 
         document.querySelectorAll('[data-bgimage]').forEach(element => {
             element.classList.add('barbero-bgcustom');
             element.style.background = element.dataset.bgimage;
-        });
-        document.querySelectorAll('body, div, section').forEach(element => {
-            element.style.backgroundSize = 'cover';
-            element.style.backgroundRepeat = 'no-repeat';
         });
         document.querySelectorAll('.barbero-fx-slide').forEach(link => {
             link.dataset.hover = link.textContent.trim();

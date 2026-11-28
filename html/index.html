@@ -2,11 +2,37 @@
 <html lang="en">
 
 <head>
-    <title>Barbero – Barbershop</title>
+    <title>BARBERO – Barbershop</title>
     <link rel="icon" href="images/logo-icon.webp" type="image/webp">
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport" >
-    <meta content="Barbero – Barbershop" name="description" >
+    <meta name="description" content="BARBERO is a modern barbershop in Al Barsha 1, Dubai offering precision haircuts, skin fades, beard grooming, and hot towel shaves.">
+    <link rel="canonical" href="index.html">
+    <meta property="og:site_name" content="BARBERO">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BARBERO – Barbershop">
+    <meta property="og:description" content="Precision haircuts, signature beard grooming, skin fades, and hot towel shaves at BARBERO in Al Barsha 1, Dubai.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BarberShop",
+      "name": "BARBERO",
+      "description": "Barbershop offering classic haircuts, skin fades, beard grooming, and hot towel shaves.",
+      "email": "hello@barbero.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Office 210, Al Barsha Business Centre, Al Barsha 1",
+        "addressLocality": "Dubai",
+        "addressCountry": "AE"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "21:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "21:00" }
+      ]
+    }
+    </script>
 
     <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css" id="bootstrap">
     <link href="css/vendors.css" rel="stylesheet" type="text/css" >
@@ -29,9 +55,9 @@
                         <div class="barbero-flex-column">
                             <div id="logo">
                                 <a href="index.html">
-                                    <img src="images/logo-white.webp" class="barbero-logo-main" alt="Barbero Logo">
-                                    <img src="images/logo-white.webp" class="barbero-logo-scroll" alt="Barbero Logo">
-                                    <img src="images/logo-white.webp" class="barbero-logo-mobile" alt="Barbero Logo">
+                                    <img src="images/logo-white.webp" class="barbero-logo-main" alt="Barbero Logo" width="160" height="51" loading="eager" decoding="async">
+                                    <img src="images/logo-white.webp" class="barbero-logo-scroll" alt="Barbero Logo" width="160" height="51" loading="eager" decoding="async">
+                                    <img src="images/logo-white.webp" class="barbero-logo-mobile" alt="Barbero Logo" width="140" height="45" loading="eager" decoding="async">
                                 </a>
                             </div>
                         </div>
@@ -51,7 +77,7 @@
 
                         <div class="barbero-flex-column d-lg-none">
                             <div class="barbero-menu-side-area">
-                                <span id="menu-btn" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mainmenu" aria-expanded="false"></span>
+                                <button type="button" class="barbero-mobile-nav-trigger" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="barbero-mobile-nav" aria-expanded="false"><span class="barbero-trigger-bars" aria-hidden="true"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></span><span class="barbero-trigger-close" aria-hidden="true"></span></button>
                             </div>
                         </div>
 
@@ -59,6 +85,23 @@
                 </div>
             </div>
         </div>
+        <dialog id="barbero-mobile-nav" class="barbero-mobile-nav" aria-label="Site navigation">
+            <div class="barbero-mobile-nav-content">
+                <nav aria-label="Mobile navigation">
+                    <ul>
+                    <li style="--nav-index: 0;"><a class="barbero-mobile-nav-link barbero-menu-item--active" aria-current="page" href="index.html"><span class="barbero-nav-label">Home</span></a></li>
+                    <li style="--nav-index: 1;"><a class="barbero-mobile-nav-link" href="about.html"><span class="barbero-nav-label">About Us</span></a></li>
+                    <li style="--nav-index: 2;"><a class="barbero-mobile-nav-link" href="services.html"><span class="barbero-nav-label">Services</span></a></li>
+                    <li style="--nav-index: 3;"><a class="barbero-mobile-nav-link" href="reviews.html"><span class="barbero-nav-label">Reviews</span></a></li>
+                    <li style="--nav-index: 4;"><a class="barbero-mobile-nav-link" href="team.html"><span class="barbero-nav-label">Team</span></a></li>
+                    <li style="--nav-index: 5;"><a class="barbero-mobile-nav-link" href="gallery.html"><span class="barbero-nav-label">Gallery</span></a></li>
+                    <li style="--nav-index: 6;"><a class="barbero-mobile-nav-link" href="booking.html"><span class="barbero-nav-label">Booking</span></a></li>
+                    <li style="--nav-index: 7;"><a class="barbero-mobile-nav-link" href="blog.html"><span class="barbero-nav-label">Blog</span></a></li>
+                    </ul>
+                </nav>
+                <a href="booking.html" class="barbero-btn-main barbero-mobile-nav-book">Book Now</a>
+            </div>
+        </dialog>
     </header>
 
     <main>
@@ -72,8 +115,6 @@
 
         <div class="barbero-scrollbar-v barbero-show-on-scroll"></div>
 
-        <div id="de-loader"></div>
-
         <section id="section-intro" class="barbero-hero p-0 jarallax" aria-label="section" data-video-src="mp4:video/1.mp4">
             <div class="barbero-v-center">
                 <div class="container barbero-relative barbero-z-2">
@@ -82,7 +123,7 @@
                             <div class="border-start barbero-color ps-5">
                                 <p class="mb-4 wow fadeInUp" data-wow-delay=".1s">We craft precision haircuts, signature beard grooming, and refined styling that elevate your confidence through expert craftsmanship and timeless barbering tradition.</p>
 
-                                <img src="images/misc/signature.webp" class="w-100 wow fadeInUp" data-wow-delay=".2s" alt="">
+                                <img src="images/misc/signature.webp" class="w-100 wow fadeInUp" data-wow-delay=".2s" alt="" width="840" height="109" loading="eager" decoding="async" fetchpriority="high">
 
                                 <h4 class="mb-0 wow fadeInUp" data-wow-delay=".3s">Samuel Barbero</h4>
 
@@ -129,7 +170,7 @@
                 <div class="row g-4 gx-5 justify-content-between">
                     <div class="col-lg-6 wow fadeInUp" data-wow-duration="1.2s">
                         <div class="barbero-relative overflow-hidden wow zoomIn" data-wow-duration="1.2s">
-                            <img src="images/misc/p1.webp" class="barbero-relative barbero-z-2 rounded-1 w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="">
+                            <img src="images/misc/p1.webp" class="barbero-relative barbero-z-2 rounded-1 w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="Barber styling a client inside the Barbero studio" width="1000" height="1350" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -148,7 +189,7 @@
                                 <div class="barbero-text-circle barbero-abs-middle ms-lg-5 barbero-sm-hide" data-text="CRAFTED FOR MODERN GENTLEMEN ">
                                 </div>
                                 <div class="barbero-abs barbero-abs-centered ms-4 barbero-sm-hide">
-                                    <img src="images/logo-icon.webp" class="barbero-w-100px" alt="">
+                                    <img src="images/logo-icon.webp" class="barbero-w-100px" alt="" width="100" height="100" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -179,7 +220,7 @@
                                 <p class="barbero-hover-mh-100">Precision haircut tailored to your face shape and style, finished with clean detailing for a polished look.</p>
                             </div>
                             <div class="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2"></div>
-                            <img src="images/services/1.webp" class="w-100 barbero-hover-scale-1-2" alt="">
+                            <img src="images/services/1.webp" class="w-100 barbero-hover-scale-1-2" alt="Classic Haircut" width="1080" height="1080" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom barbero-op-8 h-50"></div>
                         </div>
                     </div>
@@ -193,7 +234,7 @@
                                 <p class="barbero-hover-mh-100">Expert beard shaping and trimming to enhance your facial features with a sharp, refined finish.</p>
                             </div>
                             <div class="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2"></div>
-                            <img src="images/services/2.webp" class="w-100 barbero-hover-scale-1-2" alt="">
+                            <img src="images/services/2.webp" class="w-100 barbero-hover-scale-1-2" alt="Beard Trim" width="1080" height="1080" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom barbero-op-8 h-50"></div>
                         </div>
                     </div>
@@ -207,7 +248,7 @@
                                 <p class="barbero-hover-mh-100">Clean skin fade blended with precision techniques for a modern, sharp, and long-lasting appearance.</p>
                             </div>
                             <div class="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2"></div>
-                            <img src="images/services/3.webp" class="w-100 barbero-hover-scale-1-2" alt="">
+                            <img src="images/services/3.webp" class="w-100 barbero-hover-scale-1-2" alt="Skin Fade" width="1080" height="1080" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom barbero-op-8 h-50"></div>
                         </div>
                     </div>
@@ -221,7 +262,7 @@
                                 <p class="barbero-hover-mh-100">Traditional hot towel shave with premium products for an incredibly smooth, refreshing, and relaxing finish.</p>
                             </div>
                             <div class="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2"></div>
-                            <img src="images/services/4.webp" class="w-100 barbero-hover-scale-1-2" alt="">
+                            <img src="images/services/4.webp" class="w-100 barbero-hover-scale-1-2" alt="Hot Towel Shave" width="1080" height="1080" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom barbero-op-8 h-50"></div>
                         </div>
                     </div>
@@ -235,7 +276,7 @@
                                 <p class="barbero-hover-mh-100">Complete grooming package combining a precision haircut and expert beard styling for a flawless look.</p>
                             </div>
                             <div class="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2"></div>
-                            <img src="images/services/5.webp" class="w-100 barbero-hover-scale-1-2" alt="">
+                            <img src="images/services/5.webp" class="w-100 barbero-hover-scale-1-2" alt="Hair & Beard Combo" width="1080" height="1080" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom barbero-op-8 h-50"></div>
                         </div>
                     </div>
@@ -249,7 +290,7 @@
                                 <p class="barbero-hover-mh-100">Friendly haircut experience designed to keep young gentlemen comfortable while looking their very best.</p>
                             </div>
                             <div class="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2"></div>
-                            <img src="images/services/6.webp" class="w-100 barbero-hover-scale-1-2" alt="">
+                            <img src="images/services/6.webp" class="w-100 barbero-hover-scale-1-2" alt="Kids Haircut" width="1080" height="1080" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom barbero-op-8 h-50"></div>
                         </div>
                     </div>
@@ -274,13 +315,13 @@
                             <h3 class="mb-4 barbero-lh-1-4 barbero-fs-40 barbero-fs-sm-8vw">Barbero never disappoints. The atmosphere is relaxed, the service is excellent, and the haircut always comes out looking fresh. Definitely my new favorite barbershop in town.</h3>
                             <div class="border-bottom mb-4"></div>
                             <div class="d-flex align-items-center">
-                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/1.webp" alt="">
+                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/1.webp" alt="Michael Harris portrait" width="90" height="90" loading="eager" decoding="async" fetchpriority="low">
                                 <div class="mt-2">
                                     <div class="text-white barbero-fw-600">Michael Harris</div>
                                     <small>Classic Haircut</small>
                                     <div class="barbero-rating barbero-xs-hide">
                                         <span class="barbero-d-stars">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                         </span>
                                         <span class="ms-2 text-white">5.0</span>
                                     </div>
@@ -296,13 +337,13 @@
                             <h3 class="mb-4 barbero-lh-1-4 barbero-fs-40 barbero-fs-sm-8vw">Great service from start to finish. The barber understood the style I wanted and delivered an incredibly clean cut. You can really tell they care about quality and customer satisfaction.</h3>
                             <div class="border-bottom mb-4"></div>
                             <div class="d-flex align-items-center">
-                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/2.webp" alt="">
+                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/2.webp" alt="Daniel Cooper portrait" width="90" height="90" loading="eager" decoding="async" fetchpriority="low">
                                 <div class="mt-2">
                                     <div class="text-white barbero-fw-600">Daniel Cooper</div>
                                     <small>Modern Fade</small>
                                     <div class="barbero-rating barbero-xs-hide">
                                         <span class="barbero-d-stars">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                         </span>
                                         <span class="ms-2 text-white">5.0</span>
                                     </div>
@@ -318,13 +359,13 @@
                             <h3 class="mb-4 barbero-lh-1-4 barbero-fs-40 barbero-fs-sm-8vw">I had an amazing experience at Barbero. The staff was welcoming, the shop looked great, and my haircut turned out better than expected. I’ll definitely be coming back again soon.</h3>
                             <div class="border-bottom mb-4"></div>
                             <div class="d-flex align-items-center">
-                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/3.webp" alt="">
+                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/3.webp" alt="James Wilson portrait" width="90" height="90" loading="eager" decoding="async" fetchpriority="low">
                                 <div class="mt-2">
                                     <div class="text-white barbero-fw-600">James Wilson</div>
                                     <small>Premium Styling</small>
                                     <div class="barbero-rating barbero-xs-hide">
                                         <span class="barbero-d-stars">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                         </span>
                                         <span class="ms-2 text-white">5.0</span>
                                     </div>
@@ -340,13 +381,13 @@
                             <h3 class="mb-4 barbero-lh-1-4 barbero-fs-40 barbero-fs-sm-8vw">If you’re looking for a professional barbershop, Barbero is the place to go. Excellent attention to detail, great conversation, and a haircut that looks fresh for days.</h3>
                             <div class="border-bottom mb-4"></div>
                             <div class="d-flex align-items-center">
-                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/4.webp" alt="">
+                                <img class="barbero-w-90px barbero-circle me-3" src="images/testimonial/4.webp" alt="Ethan Brooks portrait" width="90" height="90" loading="eager" decoding="async" fetchpriority="low">
                                 <div class="mt-2">
                                     <div class="text-white barbero-fw-600">Ethan Brooks</div>
                                     <small>Skin Fade</small>
                                     <div class="barbero-rating barbero-xs-hide">
                                         <span class="barbero-d-stars">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                         </span>
                                         <span class="ms-2 text-white">5.0</span>
                                     </div>
@@ -399,8 +440,8 @@
                                     <a href="#" aria-disabled="true" aria-label="Instagram"><i class="barbero-bg-color text-light barbero-bg-hover-2 barbero-text-hover-white fa-brands fa-instagram" aria-hidden="true"></i></a>
                                 </div>
                             </div>
-                            <img src="images/team/1-hover.webp" class="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1" alt="">
-                            <img src="images/team/1.webp" class="w-100" alt="">
+                            <img src="images/team/1-hover.webp" class="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+                            <img src="images/team/1.webp" class="w-100" alt="Sam - Master Barber" width="1122" height="1402" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom h-50"></div>
                         </div>
                     </div>
@@ -416,8 +457,8 @@
                                     <a href="#" aria-disabled="true" aria-label="Instagram"><i class="barbero-bg-color text-light barbero-bg-hover-2 barbero-text-hover-white fa-brands fa-instagram" aria-hidden="true"></i></a>
                                 </div>
                             </div>
-                            <img src="images/team/2-hover.webp" class="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1" alt="">
-                            <img src="images/team/2.webp" class="w-100" alt="">
+                            <img src="images/team/2-hover.webp" class="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+                            <img src="images/team/2.webp" class="w-100" alt="Leo - Fade Specialist" width="1122" height="1402" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom h-50"></div>
                         </div>
                     </div>
@@ -433,8 +474,8 @@
                                     <a href="#" aria-disabled="true" aria-label="Instagram"><i class="barbero-bg-color text-light barbero-bg-hover-2 barbero-text-hover-white fa-brands fa-instagram" aria-hidden="true"></i></a>
                                 </div>
                             </div>
-                            <img src="images/team/3-hover.webp" class="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1" alt="">
-                            <img src="images/team/3.webp" class="w-100" alt="">
+                            <img src="images/team/3-hover.webp" class="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+                            <img src="images/team/3.webp" class="w-100" alt="Max - Beard Grooming Expert" width="1122" height="1402" loading="lazy" decoding="async">
                             <div class="barbero-gradient-edge-bottom h-50"></div>
                         </div>
                     </div>
@@ -460,7 +501,7 @@
 
                                         <img src="images/misc/pin.webp"
                                              class="barbero-w-200px mb-4"
-                                             alt="Location Pin">
+                                             alt="Location Pin" width="200" height="200" loading="lazy" decoding="async">
 
                                         <h2 class="mb-3">
                                             Our Location
@@ -493,7 +534,7 @@
 
             <img src="images/background/2.webp"
                  class="jarallax-img"
-                 alt="">
+                 alt="" width="2000" height="1121" loading="lazy" decoding="async">
 
         </section>
 
@@ -512,70 +553,70 @@
                 <div id="gallery" class="row g-4 wow fadeIn" data-wow-delay=".3s">
 
                   <div class="col-md-4 col-sm-6 col-12 barbero-item">
-                      <a href="images/gallery/1.webp" class="barbero-image-popup d-block barbero-hover">
+                      <a href="images/gallery/1.webp" class="barbero-image-popup d-block barbero-hover" aria-label="View Barbero signature grooming style 1">
                         <div class="barbero-relative overflow-hidden rounded-1">
                             <div class="barbero-absolute start-0 w-100 barbero-hover-op-1 p-5 barbero-abs-middle barbero-z-2 text-center text-white barbero-z-3">
                               View
                             </div>
                             <div class="barbero-absolute start-0 w-100 h-100 barbero-overlay-black-5 barbero-hover-op-1 barbero-z-2"></div>
                             <div class="barbero-relative overflow-hidden wow zoomIn" data-wow-duration="1.2s">
-                                <img src="images/gallery/1.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="">
+                                <img src="images/gallery/1.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="Barbero signature grooming style 1" width="1920" height="1280" loading="lazy" decoding="async">
                             </div>
                         </div>
                       </a>
                   </div>
 
                   <div class="col-md-4 col-sm-6 col-12 barbero-item">
-                      <a href="images/gallery/2.webp" class="barbero-image-popup d-block barbero-hover">
+                      <a href="images/gallery/2.webp" class="barbero-image-popup d-block barbero-hover" aria-label="View Barbero signature grooming style 2">
                         <div class="barbero-relative overflow-hidden rounded-1">
                             <div class="barbero-absolute start-0 w-100 barbero-hover-op-1 p-5 barbero-abs-middle barbero-z-2 text-center text-white barbero-z-3">
                               View
                             </div>
                             <div class="barbero-absolute start-0 w-100 h-100 barbero-overlay-black-5 barbero-hover-op-1 barbero-z-2"></div>
                             <div class="barbero-relative overflow-hidden wow zoomIn" data-wow-duration="1.2s">
-                                <img src="images/gallery/2.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="">
+                                <img src="images/gallery/2.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="Barbero signature grooming style 2" width="1280" height="1800" loading="lazy" decoding="async">
                             </div>
                         </div>
                       </a>
                   </div>
 
                   <div class="col-md-4 col-sm-6 col-12 barbero-item">
-                      <a href="images/gallery/3.webp" class="barbero-image-popup d-block barbero-hover">
+                      <a href="images/gallery/3.webp" class="barbero-image-popup d-block barbero-hover" aria-label="View Barbero signature grooming style 3">
                         <div class="barbero-relative overflow-hidden rounded-1">
                             <div class="barbero-absolute start-0 w-100 barbero-hover-op-1 p-5 barbero-abs-middle barbero-z-2 text-center text-white barbero-z-3">
                               View
                             </div>
                             <div class="barbero-absolute start-0 w-100 h-100 barbero-overlay-black-5 barbero-hover-op-1 barbero-z-2"></div>
                             <div class="barbero-relative overflow-hidden wow zoomIn" data-wow-duration="1.2s">
-                                <img src="images/gallery/3.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="">
+                                <img src="images/gallery/3.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="Barbero signature grooming style 3" width="1920" height="1280" loading="lazy" decoding="async">
                             </div>
                         </div>
                       </a>
                   </div>
 
                   <div class="col-md-4 col-sm-6 col-12 barbero-item">
-                      <a href="images/gallery/4.webp" class="barbero-image-popup d-block barbero-hover">
+                      <a href="images/gallery/4.webp" class="barbero-image-popup d-block barbero-hover" aria-label="View Barbero signature grooming style 4">
                         <div class="barbero-relative overflow-hidden rounded-1">
                             <div class="barbero-absolute start-0 w-100 barbero-hover-op-1 p-5 barbero-abs-middle barbero-z-2 text-center text-white barbero-z-3">
                               View
                             </div>
                             <div class="barbero-absolute start-0 w-100 h-100 barbero-overlay-black-5 barbero-hover-op-1 barbero-z-2"></div>
                             <div class="barbero-relative overflow-hidden wow zoomIn" data-wow-duration="1.2s">
-                                <img src="images/gallery/4.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="">
+                                <img src="images/gallery/4.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="Barbero signature grooming style 4" width="1920" height="1280" loading="lazy" decoding="async">
                             </div>
                         </div>
                       </a>
                   </div>
 
                   <div class="col-md-4 col-sm-6 col-12 barbero-item">
-                      <a href="images/gallery/5.webp" class="barbero-image-popup d-block barbero-hover">
+                      <a href="images/gallery/5.webp" class="barbero-image-popup d-block barbero-hover" aria-label="View Barbero signature grooming style 5">
                         <div class="barbero-relative overflow-hidden rounded-1">
                             <div class="barbero-absolute start-0 w-100 barbero-hover-op-1 p-5 barbero-abs-middle barbero-z-2 text-center text-white barbero-z-3">
                               View
                             </div>
                             <div class="barbero-absolute start-0 w-100 h-100 barbero-overlay-black-5 barbero-hover-op-1 barbero-z-2"></div>
                             <div class="barbero-relative overflow-hidden wow zoomIn" data-wow-duration="1.2s">
-                                <img src="images/gallery/5.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="">
+                                <img src="images/gallery/5.webp" class="w-100 wow barbero-scale-in" data-wow-duration="1.2s" alt="Barbero signature grooming style 5" width="1920" height="1280" loading="lazy" decoding="async">
                             </div>
                         </div>
                       </a>
@@ -625,10 +666,10 @@
                                           <select name="service" aria-label="Select Service" id="service" class="form-control" required>
                                               <option value="" selected disabled>Select Service</option>
                                               <option>Classic Haircut</option>
-                                              <option>Skin Fade</option>
                                               <option>Beard Trim</option>
-                                              <option>Hair Wash & Styling</option>
+                                              <option>Skin Fade</option>
                                               <option>Hot Towel Shave</option>
+                                              <option>Hair & Beard Combo</option>
                                               <option>Kids Haircut</option>
                                           </select>
                                       </div>
@@ -759,79 +800,90 @@
     </main>
 
     <footer class="barbero-footer">
-
         <div class="container">
-            <div class="row g-4 align-items-center text-center">
-
-                <div class="col-lg-12">
-                    <img src="images/logo-white.webp" class="barbero-logo-footer" alt="Barbero Logo"><br>
-
-                    <div class="text-center">
-                        <div class="barbero-fs-20">
-
-                            <small class="mb-1">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="barbero-footer-brand">
+                        <a href="index.html" class="barbero-footer-logo-link">
+                            <img src="images/logo-white.webp" class="barbero-logo-footer" alt="Barbero Logo" width="250" height="80" loading="lazy" decoding="async">
+                        </a>
+                        <p class="barbero-footer-text">Barbero was founded in 1998 with one mission: precision cuts and honest barbering.</p>
+                        <div class="barbero-footer-contact">
+                            <a href="mailto:hello@barbero.com" class="barbero-footer-highlight">hello@barbero.com</a>
+                            <p class="barbero-footer-address">
                                 Office 210, Al Barsha Business Centre,<br>
                                 Al Barsha 1, Dubai,<br>
                                 United Arab Emirates.
-                            </small>
-                            <br>
-                            <small class="mb-0">
-                                <a href="mailto:hello@barbero.com"
-                                   class="text-light text-decoration-none">
-                                    <span class="barbero-id-color">
-                                        hello@barbero.com
-                                    </span>
-                                </a>
-                            </small>
-
+                            </p>
+                        </div>
+                        <a href="about.html" class="barbero-footer-readmore">Read More <span aria-hidden="true">&raquo;</span></a>
+                        <div class="barbero-social-icons barbero-footer-socials">
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
 
-                <div class="barbero-spacer-single"></div>
-
-                <div class="col-lg-12">
-                    <ul class="list-inline">
-                        <li class="list-inline-item"><a href="index.html">Home</a></li>
-                        <li class="list-inline-item"><a href="about.html">About</a></li>
-                        <li class="list-inline-item"><a href="services.html">Services</a></li>
-                        <li class="list-inline-item"><a href="reviews.html">Reviews</a></li>
-                        <li class="list-inline-item"><a href="team.html">Team</a></li>
-                        <li class="list-inline-item"><a href="gallery.html">Gallery</a></li>
-                        <li class="list-inline-item"><a href="booking.html">Booking</a></li>
-                        <li class="list-inline-item"><a href="blog.html">Blog</a></li>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="barbero-footer-heading">Popular Services</h4>
+                    <div class="barbero-footer-ornament" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                    <ul class="barbero-footer-links">
+                        <li><a href="services.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Classic Haircut</a></li>
+                        <li><a href="services.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Beard Trim</a></li>
+                        <li><a href="services.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Skin Fade</a></li>
+                        <li><a href="services.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Hot Towel Shave</a></li>
+                        <li><a href="services.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Hair &amp; Beard Combo</a></li>
+                        <li><a href="services.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Kids Haircut</a></li>
+                        <li><a href="booking.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Book Appointment</a></li>
+                        <li><a href="blog.html"><span class="barbero-footer-chevron" aria-hidden="true">&raquo;</span> Hair Care Blog</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-12">
-                    <div class="barbero-social-icons">
-                        <a href="#" aria-disabled="true" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-                        <a href="#" aria-disabled="true" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-                        <a href="#" aria-disabled="true" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
-                        <a href="#" aria-disabled="true" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="barbero-footer-heading">Studio Gallery</h4>
+                    <div class="barbero-footer-ornament" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="barbero-footer-gallery">
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Barbero signature style 1"><img src="images/gallery/1.webp" alt="Barbero signature style 1" width="1920" height="1280" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Barbero signature style 2"><img src="images/gallery/2.webp" alt="Barbero signature style 2" width="1280" height="1800" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Barbero signature style 3"><img src="images/gallery/3.webp" alt="Barbero signature style 3" width="1920" height="1280" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Barbero signature style 4"><img src="images/gallery/4.webp" alt="Barbero signature style 4" width="1920" height="1280" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Barbero signature style 5"><img src="images/gallery/5.webp" alt="Barbero signature style 5" width="1920" height="1280" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Classic Haircut"><img src="images/services/1.webp" alt="Classic Haircut" width="1080" height="1080" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Beard Trim"><img src="images/services/2.webp" alt="Beard Trim" width="1080" height="1080" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Skin Fade"><img src="images/services/3.webp" alt="Skin Fade" width="1080" height="1080" loading="lazy" decoding="async"></a>
+                        <a href="gallery.html" class="barbero-footer-gallery-item" aria-label="Hot Towel Shave"><img src="images/services/4.webp" alt="Hot Towel Shave" width="1080" height="1080" loading="lazy" decoding="async"></a>
                     </div>
                 </div>
 
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="barbero-footer-heading">Get Offers</h4>
+                    <div class="barbero-footer-ornament" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                    <p class="barbero-footer-text">Write your email to receive seasonal studio updates, grooming tips, and member offers.</p>
+                    <div class="barbero-footer-newsletter-title">Newsletters</div>
+                    <form class="barbero-footer-newsletter" novalidate data-barbero-newsletter>
+                        <input type="email" name="email" aria-label="Email Address" class="form-control barbero-footer-input" placeholder="Email Address *" required>
+                        <div data-barbero-feedback="email" role="alert" class="barbero-error barbero-footer-feedback">Please enter a valid email address.</div>
+                        <button type="submit" class="barbero-btn-main barbero-footer-subscribe">Subscribe</button>
+                        <div data-barbero-feedback="success" role="status" class="barbero-success barbero-footer-feedback">Thank you for subscribing! You will receive our latest offers and studio updates soon.</div>
+                    </form>
+                </div>
             </div>
         </div>
 
         <div class="barbero-subfooter">
+            <button type="button" class="barbero-footer-top-btn" data-barbero-scroll-top aria-label="Back to top"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
             <div class="container">
-                <div class="row">
-                    <div class="col-12 text-center">
-                        Copyright &copy; 2026 Barbero by Designesia. All Rights Reserved.
-                    </div>
+                <div class="barbero-subfooter-inner">
+                    <div class="barbero-footer-copyright">&copy; 2026 BARBERO. All Rights Reserved.</div>
+                    <div class="barbero-footer-credit">Designed &amp; Developed by <a href="https://algofort.com/" target="_blank" rel="noopener noreferrer">Algofort</a></div>
                 </div>
             </div>
         </div>
-
     </footer>
 
     <script src="js/vendors.js"></script>
-
-    <script src="js/gsap.min.js"></script>
-    <script src="js/ScrollTrigger.min.js"></script>
-    <script src="js/barbero-scroll-animations.js"></script>
 
     <script src="js/barbero-site.js"></script>
     <script src="js/barbero-forms.js"></script>

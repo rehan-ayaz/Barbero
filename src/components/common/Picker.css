@@ -57,6 +57,7 @@
 .barbero-datepicker-nav:focus-visible,
 .barbero-datepicker-day:focus-visible,
 .barbero-timepicker-option:focus-visible,
+.barbero-timepicker-step:focus-visible,
 .barbero-picker-action:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
@@ -77,12 +78,9 @@
     font-family: var(--body-font);
 }
 
-.barbero-datepicker-popover {
-    width: 310px;
-}
-
+.barbero-datepicker-popover,
 .barbero-timepicker-popover {
-    width: 248px;
+    width: 310px;
 }
 
 .barbero-picker-header {
@@ -213,19 +211,20 @@
     font-weight: 600;
 }
 
-.barbero-timepicker-labels,
-.barbero-timepicker-columns {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+.barbero-timepicker-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.barbero-timepicker-labels {
+.barbero-timepicker-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 6px;
 }
 
 .barbero-timepicker-label {
-    text-align: center;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.8px;
@@ -233,31 +232,59 @@
     color: var(--primary-color);
 }
 
-.barbero-timepicker-column {
-    height: 210px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+.barbero-timepicker-stepper {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(var(--bg-dark-1-rgb), 0.55);
-    padding: 4px;
+}
+
+.barbero-timepicker-step {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(var(--primary-color-rgb), 0.35);
+    border-radius: 0;
+    background: var(--bg-dark-1);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.barbero-timepicker-step:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-dark-1);
+}
+
+.barbero-timepicker-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+}
+
+.barbero-timepicker-grid--period {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
 }
 
 .barbero-timepicker-option {
-    flex: 0 0 auto;
     height: 32px;
     width: 100%;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 0;
-    background: transparent;
+    background: rgba(var(--bg-dark-1-rgb), 0.45);
     color: #ffffff;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1;
     cursor: pointer;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;

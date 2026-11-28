@@ -39,6 +39,12 @@ class BarberoHandler(SimpleHTTPRequestHandler):
         _, ext = os.path.splitext(path.lower())
         return MIME_TYPES.get(ext, super().guess_type(path))
 
+    def _cache_control(self, path):
+        ext = os.path.splitext(path)[1].lower()
+        if ext in {".html", ".htm", ".txt", ""}:
+            return "no-cache"
+        return "public, max-age=86400"
+
     def send_head(self):
         path = self.translate_path(self.path)
         if os.path.isdir(path):
@@ -48,6 +54,7 @@ class BarberoHandler(SimpleHTTPRequestHandler):
         if not os.path.isfile(path):
             return super().send_head()
 
+        cache_control = self._cache_control(path)
         range_header = self.headers.get("Range")
         if not range_header:
             f = open(path, "rb")
@@ -56,7 +63,7 @@ class BarberoHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", self.guess_type(path))
             self.send_header("Content-Length", str(fs.st_size))
             self.send_header("Accept-Ranges", "bytes")
-            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Cache-Control", cache_control)
             self.end_headers()
             return f
 
@@ -85,6 +92,7 @@ class BarberoHandler(SimpleHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
         self.send_header("Content-Length", str(length))
+        self.send_header("Cache-Control", cache_control)
         self.end_headers()
         f.seek(start)
         self._range_remaining = length

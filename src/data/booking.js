@@ -2,7 +2,7 @@ import bookingIntroBackground from '../assets/images/background/2.webp';
 
 export const barberoBookingIntro = {
     label: 'Your Next Cut',
-    title: 'Booking Now',
+    title: 'Book Now',
     background: bookingIntroBackground,
 };
 
@@ -14,10 +14,10 @@ export const barberoBookingHeading = {
 
 export const barberoBookingServices = [
     'Classic Haircut',
-    'Skin Fade',
     'Beard Trim',
-    'Hair Wash & Styling',
+    'Skin Fade',
     'Hot Towel Shave',
+    'Hair & Beard Combo',
     'Kids Haircut',
 ];
 

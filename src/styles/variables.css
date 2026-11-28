@@ -1,11 +1,7 @@
 @import url('../assets/fonts/google/playfair-display.css');
 @import url('../assets/fonts/google/dm-sans.css');
 
-@import url('../assets/fonts/fontawesome4/css/font-awesome.css');
-@import url('../assets/fonts/fontawesome6/css/fontawesome.css');
-@import url('../assets/fonts/fontawesome6/css/brands.css');
-@import url('../assets/fonts/fontawesome6/css/solid.css');
-@import url('../assets/fonts/icofont/icofont.min.css');
+@import url('../assets/fonts/fontawesome6/css/icons.css');
 
 * {
     --body-font: 'DM Sans', Helvetica, Arial, sans-serif;
@@ -75,7 +71,7 @@
     --subheader-title-font-size: 60px;
     --subheader-title-text-transform: none;
 
-    --logo-width: 250px;
+    --logo-width: 160px;
     --logo-footer-width: 250px;
 
     --border-default: solid 1px rgba(30, 30, 30, 1);

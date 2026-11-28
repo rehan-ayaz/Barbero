@@ -19,9 +19,20 @@ function BarberoTeamCard({ delay, title, position, hoverImage, image }) {
                     src={hoverImage}
                     className="barbero-abs w-100 h-100 barbero-bg-dark-1 barbero-z-1 barbero-hover-op-1"
                     alt=""
-                    loading="eager"
+                    width={1122}
+                    height={1402}
+                    loading="lazy"
+                    decoding="async"
                 />
-                <img src={image} className="w-100" alt="" loading="eager" />
+                <img
+                    src={image}
+                    className="w-100"
+                    alt={`${title} - ${position}`}
+                    width={1122}
+                    height={1402}
+                    loading="lazy"
+                    decoding="async"
+                />
                 <div className="barbero-gradient-edge-bottom h-50" />
             </div>
         </div>

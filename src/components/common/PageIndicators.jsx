@@ -10,7 +10,6 @@ export function BarberoPageIndicators() {
                 </span>
             </div>
             <div className="barbero-scrollbar-v barbero-show-on-scroll" aria-hidden="true" />
-            <div id="de-loader" aria-hidden="true" />
         </>
     );
 }

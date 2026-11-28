@@ -24,7 +24,11 @@ export function BarberoHeroSection() {
                                     className="w-100 wow fadeInUp"
                                     data-wow-delay=".2s"
                                     alt=""
+                                    width={840}
+                                    height={109}
                                     loading="eager"
+                                    decoding="async"
+                                    fetchPriority="high"
                                 />
                                 <h4 className="mb-0 wow fadeInUp" data-wow-delay=".3s">
                                     {founderName}

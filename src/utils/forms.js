@@ -3,6 +3,7 @@ const phonePattern = /^[+\d\s().-]+$/;
 
 const bookingFields = ['name', 'email', 'phone', 'service', 'date', 'time'];
 const commentFields = ['name', 'email', 'message'];
+const newsletterFields = ['email'];
 
 export function barberoIsFieldInvalid(field, rawValue) {
     const value = String(rawValue ?? '').trim();
@@ -30,13 +31,14 @@ export function barberoSubmitForm(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const booking = form.hasAttribute('data-barbero-booking');
+    const newsletter = form.hasAttribute('data-barbero-newsletter');
 
     const $ = window.jQuery;
     const feedback = $(form).find('[data-barbero-feedback]');
     feedback.stop(true, true).hide();
 
     const values = new FormData(form);
-    const fields = booking ? bookingFields : commentFields;
+    const fields = booking ? bookingFields : newsletter ? newsletterFields : commentFields;
     let firstInvalidInput = null;
     let valid = true;
 

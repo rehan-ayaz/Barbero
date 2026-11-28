@@ -3,7 +3,7 @@ import { usePickerBehavior } from '../../hooks/usePickerBehavior';
 import './Picker.css';
 
 const HOURS = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0'));
-const MINUTES = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'));
+const MINUTE_SLOTS = Array.from({ length: 12 }, (_, index) => String(index * 5).padStart(2, '0'));
 const PERIODS = ['AM', 'PM'];
 const DEFAULT_TIME = { hour: '10', minute: '00', period: 'AM' };
 
@@ -12,8 +12,13 @@ function formatDisplayTime(time) {
     return `${time.hour}:${time.minute} ${time.period}`;
 }
 
+function stepMinuteValue(minute, delta) {
+    const next = (Number(minute) + delta + 60) % 60;
+    return String(next).padStart(2, '0');
+}
+
 /**
- * Custom dark-and-gold 3-column time picker styled to match BARBERO forms.
+ * Custom dark-and-gold grid time picker styled to match BARBERO forms without inner scrollbars.
  */
 export function BarberoTimePicker({ id, name, ariaLabel, placeholder = '--:-- --', required = false, onOpenChange }) {
     const [selectedTime, setSelectedTime] = useState(null);
@@ -34,6 +39,14 @@ export function BarberoTimePicker({ id, name, ariaLabel, placeholder = '--:-- --
         inputRef.current?.classList.remove('barbero-error-input');
     };
 
+    const stepMinute = (delta) => {
+        setSelectedTime((current) => {
+            const base = current ?? DEFAULT_TIME;
+            return { ...base, minute: stepMinuteValue(base.minute, delta) };
+        });
+        inputRef.current?.classList.remove('barbero-error-input');
+    };
+
     const clearSelection = () => {
         setSelectedTime(null);
         setPickerOpen(false);
@@ -44,6 +57,12 @@ export function BarberoTimePicker({ id, name, ariaLabel, placeholder = '--:-- --
         inputRef.current?.classList.remove('barbero-error-input');
         setPickerOpen(false);
     };
+
+    const groups = [
+        { key: 'hour', label: 'Hour', items: HOURS, columnsClass: 'barbero-timepicker-grid' },
+        { key: 'minute', label: 'Minute', items: MINUTE_SLOTS, columnsClass: 'barbero-timepicker-grid', hasStepper: true },
+        { key: 'period', label: 'Period', items: PERIODS, columnsClass: 'barbero-timepicker-grid barbero-timepicker-grid--period' },
+    ];
 
     return (
         <div
@@ -96,78 +115,55 @@ export function BarberoTimePicker({ id, name, ariaLabel, placeholder = '--:-- --
                         <div className="barbero-timepicker-preview">{formatDisplayTime(active)}</div>
                     </div>
 
-                    <div className="barbero-timepicker-labels" aria-hidden="true">
-                        <div className="barbero-timepicker-label">Hr</div>
-                        <div className="barbero-timepicker-label">Min</div>
-                        <div className="barbero-timepicker-label">AM/PM</div>
-                    </div>
-
-                    <div className="barbero-timepicker-columns">
-                        <div className="barbero-timepicker-column" role="listbox" aria-label="Hour">
-                            {HOURS.map((hour) => {
-                                const isSelected = active.hour === hour;
-                                return (
-                                    <button
-                                        key={hour}
-                                        type="button"
-                                        role="option"
-                                        aria-selected={isSelected}
-                                        className={
-                                            isSelected
-                                                ? 'barbero-timepicker-option barbero-timepicker-option--selected'
-                                                : 'barbero-timepicker-option'
-                                        }
-                                        onClick={() => updatePart('hour', hour)}
-                                    >
-                                        {hour}
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <div className="barbero-timepicker-column" role="listbox" aria-label="Minute">
-                            {MINUTES.map((minute) => {
-                                const isSelected = active.minute === minute;
-                                return (
-                                    <button
-                                        key={minute}
-                                        type="button"
-                                        role="option"
-                                        aria-selected={isSelected}
-                                        className={
-                                            isSelected
-                                                ? 'barbero-timepicker-option barbero-timepicker-option--selected'
-                                                : 'barbero-timepicker-option'
-                                        }
-                                        onClick={() => updatePart('minute', minute)}
-                                    >
-                                        {minute}
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <div className="barbero-timepicker-column" role="listbox" aria-label="AM or PM">
-                            {PERIODS.map((period) => {
-                                const isSelected = active.period === period;
-                                return (
-                                    <button
-                                        key={period}
-                                        type="button"
-                                        role="option"
-                                        aria-selected={isSelected}
-                                        className={
-                                            isSelected
-                                                ? 'barbero-timepicker-option barbero-timepicker-option--selected'
-                                                : 'barbero-timepicker-option'
-                                        }
-                                        onClick={() => updatePart('period', period)}
-                                    >
-                                        {period}
-                                    </button>
-                                );
-                            })}
-                        </div>
+                    <div className="barbero-timepicker-sections">
+                        {groups.map(({ key, label, items, columnsClass, hasStepper }) => (
+                            <div key={key} className="barbero-timepicker-section">
+                                <div className="barbero-timepicker-section-header">
+                                    <div className="barbero-timepicker-label">{label}</div>
+                                    {hasStepper && (
+                                        <div className="barbero-timepicker-stepper">
+                                            <button
+                                                type="button"
+                                                className="barbero-timepicker-step"
+                                                aria-label="Decrease minute"
+                                                onClick={() => stepMinute(-1)}
+                                            >
+                                                −
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="barbero-timepicker-step"
+                                                aria-label="Increase minute"
+                                                onClick={() => stepMinute(1)}
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className={columnsClass} role="listbox" aria-label={label}>
+                                    {items.map((value) => {
+                                        const isSelected = active[key] === value;
+                                        return (
+                                            <button
+                                                key={value}
+                                                type="button"
+                                                role="option"
+                                                aria-selected={isSelected}
+                                                className={
+                                                    isSelected
+                                                        ? 'barbero-timepicker-option barbero-timepicker-option--selected'
+                                                        : 'barbero-timepicker-option'
+                                                }
+                                                onClick={() => updatePart(key, value)}
+                                            >
+                                                {value}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        ))}
                     </div>
 
                     <div className="barbero-picker-footer">

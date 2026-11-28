@@ -12,7 +12,15 @@ function BarberoServiceCard({ delay, number, title, price, description, image })
                     <p className="barbero-hover-mh-100">{description}</p>
                 </div>
                 <div className="barbero-hover-op-05 bg-dark barbero-abs w-100 h-100 top-0 start-0 barbero-z-2" />
-                <img src={image} className="w-100 barbero-hover-scale-1-2" alt="" loading="eager" />
+                <img
+                    src={image}
+                    className="w-100 barbero-hover-scale-1-2"
+                    alt={title}
+                    width={1080}
+                    height={1080}
+                    loading="lazy"
+                    decoding="async"
+                />
                 <div className="barbero-gradient-edge-bottom barbero-op-8 h-50" />
             </div>
         </div>
