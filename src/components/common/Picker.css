@@ -1,0 +1,316 @@
+#section-booking:has(.barbero-picker--open) {
+    position: relative;
+    z-index: 50;
+}
+
+.barbero-picker {
+    position: relative;
+}
+
+.barbero-picker-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.barbero-picker-input.form-control {
+    cursor: pointer;
+    padding-right: 44px;
+}
+
+.barbero-picker-input.form-control[readonly] {
+    background: rgba(255, 255, 255, 0.025);
+    color: #ffffff;
+    opacity: 1;
+}
+
+.barbero-picker-input.form-control:focus {
+    border-color: rgba(var(--primary-color-rgb), 0.75);
+    background-color: rgba(255, 255, 255, 0.04);
+    box-shadow: none;
+}
+
+.barbero-picker-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.barbero-picker-toggle:hover {
+    color: var(--secondary-color);
+}
+
+.barbero-picker-toggle:focus-visible,
+.barbero-datepicker-nav:focus-visible,
+.barbero-datepicker-day:focus-visible,
+.barbero-timepicker-option:focus-visible,
+.barbero-picker-action:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.barbero-picker-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    max-width: calc(100vw - 40px);
+    padding: 18px;
+    background: var(--bg-dark-2);
+    border: 1px solid rgba(var(--primary-color-rgb), 0.45);
+    border-radius: 0;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+    z-index: 60;
+    color: #ffffff;
+    font-family: var(--body-font);
+}
+
+.barbero-datepicker-popover {
+    width: 310px;
+}
+
+.barbero-timepicker-popover {
+    width: 248px;
+}
+
+.barbero-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.barbero-picker-title {
+    font-family: var(--heading-font);
+    font-size: 19px;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+}
+
+.barbero-timepicker-preview {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+.barbero-datepicker-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.barbero-datepicker-nav {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(var(--primary-color-rgb), 0.35);
+    border-radius: 0;
+    background: var(--bg-dark-1);
+    color: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.barbero-datepicker-nav:not(:disabled):hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-dark-1);
+}
+
+.barbero-datepicker-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.barbero-datepicker-weekdays,
+.barbero-datepicker-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.barbero-datepicker-weekdays {
+    margin-bottom: 8px;
+}
+
+.barbero-datepicker-weekday {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    padding: 4px 0;
+}
+
+.barbero-datepicker-day {
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.barbero-datepicker-day:not(:disabled):hover {
+    background: rgba(var(--primary-color-rgb), 0.18);
+    border-color: rgba(var(--primary-color-rgb), 0.45);
+    color: var(--secondary-color);
+}
+
+.barbero-datepicker-day--muted {
+    color: rgba(255, 255, 255, 0.48);
+}
+
+.barbero-datepicker-day:disabled,
+.barbero-datepicker-day--disabled {
+    color: rgba(255, 255, 255, 0.22);
+    background: transparent;
+    border-color: transparent;
+    cursor: not-allowed;
+}
+
+.barbero-datepicker-day--today {
+    border-color: var(--primary-color);
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.barbero-datepicker-day--selected,
+.barbero-datepicker-day--selected:not(:disabled):hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-dark-1);
+    font-weight: 600;
+}
+
+.barbero-timepicker-labels,
+.barbero-timepicker-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.barbero-timepicker-labels {
+    margin-bottom: 6px;
+}
+
+.barbero-timepicker-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.barbero-timepicker-column {
+    height: 210px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--bg-dark-1-rgb), 0.55);
+    padding: 4px;
+}
+
+.barbero-timepicker-option {
+    flex: 0 0 auto;
+    height: 32px;
+    width: 100%;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.barbero-timepicker-option:hover {
+    background: rgba(var(--primary-color-rgb), 0.18);
+    border-color: rgba(var(--primary-color-rgb), 0.45);
+    color: var(--secondary-color);
+}
+
+.barbero-timepicker-option--selected,
+.barbero-timepicker-option--selected:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-dark-1);
+    font-weight: 600;
+}
+
+.barbero-picker-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.barbero-picker-action {
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.barbero-picker-action:hover {
+    color: #ffffff;
+}
+
+.barbero-picker-action--primary {
+    color: var(--primary-color);
+    border-color: rgba(var(--primary-color-rgb), 0.4);
+}
+
+.barbero-picker-action--primary:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-dark-1);
+}

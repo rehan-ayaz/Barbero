@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Barbero – Barbershop</title>
+    <link rel="icon" href="images/logo-icon.webp" type="image/webp">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" >
+    <meta content="Barbero – Barbershop" name="description" >
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css" id="bootstrap">
+    <link href="css/vendors.css" rel="stylesheet" type="text/css" >
+    <link href="css/barbero-site.css" rel="stylesheet" type="text/css" >
+    <link href="css/barbero-colors.css" rel="stylesheet" type="text/css" >
+
+    <link id="colors" href="css/colors/barbero-gold.css" rel="stylesheet" type="text/css" >
+
+</head>
+
+<body class="barbero-dark-scheme text-light">
+
+    <header class="barbero-header barbero-transparent px-lg-5 px-4">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="barbero-flex">
+
+                        <div class="barbero-flex-column">
+                            <div id="logo">
+                                <a href="index.html">
+                                    <img src="images/logo-white.webp" class="barbero-logo-main" alt="Barbero Logo">
+                                    <img src="images/logo-white.webp" class="barbero-logo-scroll" alt="Barbero Logo">
+                                    <img src="images/logo-white.webp" class="barbero-logo-mobile" alt="Barbero Logo">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="barbero-flex-column barbero-header-col-mid">
+                            <ul id="mainmenu">
+                                <li><a class="barbero-menu-item" href="index.html">Home</a></li>
+                                <li><a class="barbero-menu-item" href="about.html">About Us</a></li>
+                                <li><a class="barbero-menu-item" href="services.html">Services</a></li>
+                                <li><a class="barbero-menu-item" href="reviews.html">Reviews</a></li>
+                                <li><a class="barbero-menu-item" href="team.html">Team</a></li>
+                                <li><a class="barbero-menu-item" href="gallery.html">Gallery</a></li>
+                                <li><a class="barbero-menu-item barbero-menu-item--active" aria-current="page" href="booking.html">Booking</a></li>
+                                <li><a class="barbero-menu-item" href="blog.html">Blog</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="barbero-flex-column d-lg-none">
+                            <div class="barbero-menu-side-area">
+                                <span id="menu-btn" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mainmenu" aria-expanded="false"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div id="top"></div>
+        <div class="barbero-float-text barbero-show-on-scroll">
+            <span>
+                <a href="#top">Scroll to Top</a>
+            </span>
+        </div>
+
+        <div class="barbero-scrollbar-v barbero-show-on-scroll"></div>
+
+        <div id="de-loader"></div>
+
+        <section id="section-intro" class="p-0 text-light barbero-section-dark barbero-relative jarallax">
+            <img src="images/background/2.webp" class="jarallax-img" alt="">
+            <div class="container barbero-relative barbero-z-2">
+                <div class="row g-4 justify-content-center text-center">
+                    <div class="col-lg-6">
+                        <div class="barbero-spacer-double"></div>
+                        <div class="barbero-spacer-double"></div>
+                        <div class="barbero-subtitle wow fadeInUp" data-wow-delay="0s">
+                            Your Next Cut
+                        </div>
+                        <h1 class="barbero-lh-1-2 barbero-fs-72 barbero-fs-xs-10vw wow fadeInUp" data-wow-delay=".15s">Booking Now</h1>
+                        <ul class="barbero-crumb wow fadeInUp" data-wow-delay=".3s">
+                            <li><a href="index.html">Home</a></li>
+                            <li class="barbero-menu-item--active" aria-current="page">Booking Now</li>
+                        </ul>
+                        <div class="barbero-spacer-double"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="barbero-sw-overlay barbero-op-8"></div>
+            <div class="barbero-gradient-edge-start"></div>
+            <div class="barbero-gradient-edge-bottom"></div>
+        </section>
+
+        <section id="section-booking" class="pb-0 text-light">
+            <div class="container">
+
+              <div class="row g-4 gx-5">
+
+                  <div class="col-lg-6 wow fadeInLeft"
+                       data-wow-duration=".9s">
+                      <div class="barbero-relative">
+                          <form name="contactForm" id="contact_form" data-barbero-form data-barbero-booking method="post" action="#" class="barbero-form-dark" novalidate>
+                              <div class="row g-4">
+                                  <div class="col-lg-12">
+
+                                      <div class="barbero-field-set mb-3 wow fadeInUp"
+                                           data-wow-delay=".15s">
+                                          <input type="text" name="name" id="name" class="form-control" placeholder="Your Name" required>
+                                      </div>
+
+                                      <div class="barbero-field-set mb-3 wow fadeInUp"
+                                           data-wow-delay=".25s">
+                                          <input type="email" name="email" id="email" class="form-control" placeholder="Your Email" required>
+                                      </div>
+
+                                      <div class="barbero-field-set mb-3 wow fadeInUp"
+                                           data-wow-delay=".35s">
+                                          <input type="tel" name="phone" id="phone" class="form-control" placeholder="Your Phone" required>
+                                      </div>
+
+                                      <div class="barbero-field-set mb-3 wow fadeInUp"
+                                           data-wow-delay=".45s">
+                                          <select name="service" aria-label="Select Service" id="service" class="form-control" required>
+                                              <option value="" selected disabled>Select Service</option>
+                                              <option>Classic Haircut</option>
+                                              <option>Skin Fade</option>
+                                              <option>Beard Trim</option>
+                                              <option>Hair Wash & Styling</option>
+                                              <option>Hot Towel Shave</option>
+                                              <option>Kids Haircut</option>
+                                          </select>
+                                      </div>
+
+                                      <div class="row g-3 mb-3">
+                                          <div class="col-md-6 wow fadeInUp"
+                                               data-wow-delay=".55s">
+                                              <div class="barbero-field-set">
+                                                  <div class="barbero-picker barbero-datepicker" data-barbero-datepicker><div class="barbero-picker-control"><input type="text" readonly aria-label="Appointment Date" name="date" id="date" class="form-control barbero-picker-input barbero-datepicker-input" placeholder="dd/mm/yyyy" required><button type="button" class="barbero-picker-toggle barbero-datepicker-toggle" aria-label="Open calendar"><i class="icofont-ui-calendar" aria-hidden="true"></i></button></div></div>
+                                              </div>
+                                          </div>
+
+                                          <div class="col-md-6 wow fadeInUp"
+                                               data-wow-delay=".65s">
+                                              <div class="barbero-field-set">
+                                                  <div class="barbero-picker barbero-timepicker" data-barbero-timepicker><div class="barbero-picker-control"><input type="text" readonly aria-label="Appointment Time" name="time" id="time" class="form-control barbero-picker-input barbero-timepicker-input" placeholder="--:-- --" required><button type="button" class="barbero-picker-toggle barbero-timepicker-toggle" aria-label="Open time picker"><i class="icofont-ui-clock" aria-hidden="true"></i></button></div></div>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                      <div class="barbero-field-set mb-3 wow fadeInUp"
+                                           data-wow-delay=".75s">
+                                          <textarea name="message" id="message" class="form-control barbero-h-100px" placeholder="Special Requests (Optional)"></textarea>
+                                      </div>
+
+                                  </div>
+                              </div>
+
+                              <div id="submit"
+                                   class="wow fadeInUp"
+                                   data-wow-delay=".9s">
+                                  <input type="submit" id="send_message" value="Book Appointment" class="barbero-btn-main">
+                              </div>
+
+                              <div id="success_message" data-barbero-feedback="success" role="status" class="barbero-success">
+                                  Thank you. Your appointment request has been received. We look forward to welcoming you at Barbero.
+                              </div>
+
+                              <div id="error_message" data-barbero-feedback="failure" role="alert" class="barbero-error">
+                                  Please complete all required fields and provide a valid email address and phone number.
+                              </div>
+                          </form>
+                      </div>
+                  </div>
+
+                  <div class="col-lg-6 wow fadeInRight"
+                       data-wow-duration=".9s">
+
+                      <div class="mx-lg-2">
+
+                          <div class="barbero-bg-none text-light">
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center py-3 border-bottom border-secondary wow fadeInUp"
+                                   data-wow-delay=".2s">
+                                  <span class="text-white">Monday</span>
+                                  <span class="barbero-fw-500">09:00 AM – 08:00 PM</span>
+                              </div>
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center py-3 border-bottom border-secondary wow fadeInUp"
+                                   data-wow-delay=".3s">
+                                  <span class="text-white">Tuesday</span>
+                                  <span class="barbero-fw-500">09:00 AM – 08:00 PM</span>
+                              </div>
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center py-3 border-bottom border-secondary wow fadeInUp"
+                                   data-wow-delay=".4s">
+                                  <span class="text-white">Wednesday</span>
+                                  <span class="barbero-fw-500">09:00 AM – 08:00 PM</span>
+                              </div>
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center py-3 border-bottom border-secondary wow fadeInUp"
+                                   data-wow-delay=".5s">
+                                  <span class="text-white">Thursday</span>
+                                  <span class="barbero-fw-500">09:00 AM – 08:00 PM</span>
+                              </div>
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center py-3 border-bottom border-secondary wow fadeInUp"
+                                   data-wow-delay=".6s">
+                                  <span class="text-white">Friday</span>
+                                  <span class="barbero-fw-500">09:00 AM – 09:00 PM</span>
+                              </div>
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center py-3 border-bottom border-secondary wow fadeInUp"
+                                   data-wow-delay=".7s">
+                                  <span class="text-white">Saturday</span>
+                                  <span class="barbero-fw-500">08:00 AM – 09:00 PM</span>
+                              </div>
+
+                              <div class="barbero-bg-none d-flex justify-content-between align-items-center pt-3 wow fadeInUp"
+                                   data-wow-delay=".8s">
+                                  <span class="text-white">Sunday</span>
+                                  <span class="text-warning">Closed</span>
+                              </div>
+
+                          </div>
+
+                      </div>
+
+                  </div>
+
+              </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="barbero-footer">
+
+        <div class="container">
+            <div class="row g-4 align-items-center text-center">
+
+                <div class="col-lg-12">
+                    <img src="images/logo-white.webp" class="barbero-logo-footer" alt="Barbero Logo"><br>
+
+                    <div class="text-center">
+                        <div class="barbero-fs-20">
+
+                            <small class="mb-1">
+                                Office 210, Al Barsha Business Centre,<br>
+                                Al Barsha 1, Dubai,<br>
+                                United Arab Emirates.
+                            </small>
+                            <br>
+                            <small class="mb-0">
+                                <a href="mailto:hello@barbero.com"
+                                   class="text-light text-decoration-none">
+                                    <span class="barbero-id-color">
+                                        hello@barbero.com
+                                    </span>
+                                </a>
+                            </small>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="barbero-spacer-single"></div>
+
+                <div class="col-lg-12">
+                    <ul class="list-inline">
+                        <li class="list-inline-item"><a href="index.html">Home</a></li>
+                        <li class="list-inline-item"><a href="about.html">About</a></li>
+                        <li class="list-inline-item"><a href="services.html">Services</a></li>
+                        <li class="list-inline-item"><a href="reviews.html">Reviews</a></li>
+                        <li class="list-inline-item"><a href="team.html">Team</a></li>
+                        <li class="list-inline-item"><a href="gallery.html">Gallery</a></li>
+                        <li class="list-inline-item"><a href="booking.html">Booking</a></li>
+                        <li class="list-inline-item"><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="barbero-social-icons">
+                        <a href="#" aria-disabled="true" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" aria-disabled="true" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-disabled="true" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
+                        <a href="#" aria-disabled="true" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="barbero-subfooter">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        Copyright &copy; 2026 Barbero by Designesia. All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="js/vendors.js"></script>
+
+
+    <script src="js/barbero-site.js"></script>
+    <script src="js/barbero-forms.js"></script>
+    <script src="js/barbero-html.js"></script>
+</body>
+
+</html>

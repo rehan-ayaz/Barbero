@@ -1,0 +1,6 @@
+/node_modules/
+/dist/
+/.barbero-work/
+/.barbero-render/
+/backups/
+__pycache__/

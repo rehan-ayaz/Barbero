@@ -1,0 +1,52 @@
+footer .barbero-logo-footer {
+    max-width: var(--logo-footer-width);
+}
+footer {
+    position: relative;
+    color: var(--body-font-color-bg-dark);
+    background: var(--footer-background-color);
+    padding: 100px 0 0 0;
+}
+footer p {
+    line-height: 1.8em;
+}
+.barbero-dark-scheme footer a {
+    color: var(--body-font-color-bg-dark);
+}
+footer h3 {
+    color: #fff;
+}
+footer h5 {
+    color: #fff;
+    font-size: 20px;
+    text-transform: none;
+}
+footer a {
+    color: var(--body-font-color-bg-dark);
+    text-decoration: none !important;
+}
+.barbero-subfooter {
+    margin-top: 50px;
+    border-top: solid 1px rgba(255, 255, 255, 0.1);
+    padding: 20px 0 20px 0;
+}
+footer .barbero-widget {
+    margin-bottom: 0;
+}
+footer .barbero-widget {
+    border: none;
+    margin-bottom: 0;
+}
+footer .barbero-widget.barbero-widget-tags li a {
+    border-color: #222;
+}
+footer .barbero-widget h5 {
+    margin-bottom: 20px;
+}
+footer h1,
+footer h2,
+footer h4,
+footer h5,
+footer h6 {
+    color: #fff;
+}

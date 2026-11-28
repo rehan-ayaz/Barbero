@@ -1,0 +1,54 @@
+.barbero-crumb {
+    display: inline-block;
+    padding: 3px 10px;
+    padding-top: 10px;
+    margin: 0;
+    margin-top: 20px;
+    margin-bottom: -50px;
+    color: #777;
+    font-size: var(--breadcrumb-font-size);
+    font-weight: var(--breadcrumb-font-weight);
+    line-height: 1.2em;
+    border-radius: 30px;
+    -moz-border-radius: 30px;
+    -webkit-border-radius: 30px;
+}
+.text-light .barbero-crumb {
+    color: #fff;
+}
+.barbero-crumb li {
+    display: inline;
+    text-decoration: none;
+    letter-spacing: 0;
+}
+.barbero-crumb li:after {
+    color: var(--breadcrumb-separator-color);
+    font-family: 'FontAwesome';
+    content: '\f054';
+    font-size: var(--breadcrumb-separator-font-size);
+    margin: 0 10px 0 10px;
+}
+.barbero-crumb li:last-child:after {
+    display: none;
+}
+.barbero-crumb a {
+    opacity: 0.6;
+    text-decoration: none;
+}
+.text-light .barbero-crumb a {
+    color: rgba(255, 255, 255, 1);
+}
+.barbero-crumb a:hover {
+    opacity: 1;
+}
+.barbero-crumb li .barbero-menu-item--active {
+    font-weight: bold;
+}
+.barbero-crumb * {
+    -o-transition: 0.5s;
+    -ms-transition: 0.5s;
+    -moz-transition: 0.5s;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    outline: none;
+}

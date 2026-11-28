@@ -1,0 +1,119 @@
+.barbero-reviews-section {
+    overflow: hidden;
+}
+
+.barbero-reviews-carousel {
+    position: relative;
+    outline: none;
+}
+
+.barbero-reviews-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.barbero-reviews-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.barbero-reviews-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+}
+
+.barbero-reviews-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.barbero-reviews-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(var(--primary-color-rgb), 0.45);
+    border-radius: 0;
+    background: rgba(var(--bg-dark-1-rgb), 0.72);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.barbero-reviews-nav:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-dark-1);
+}
+
+.barbero-reviews-nav:focus-visible,
+.barbero-reviews-dot:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.barbero-reviews-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.barbero-reviews-dot {
+    width: 12px;
+    height: 4px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.barbero-reviews-dot:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.barbero-reviews-dot--active,
+.barbero-reviews-dot--active:hover {
+    width: 28px;
+    background: var(--primary-color);
+}
+
+@media (min-width: 992px) {
+    .barbero-reviews-nav {
+        position: absolute;
+        top: 44%;
+        transform: translateY(-50%);
+        z-index: 3;
+    }
+
+    .barbero-reviews-nav--prev {
+        left: 0;
+    }
+
+    .barbero-reviews-nav--next {
+        right: 0;
+    }
+
+    .barbero-reviews-controls {
+        margin-top: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .barbero-reviews-track,
+    .barbero-reviews-nav,
+    .barbero-reviews-dot {
+        transition: none;
+    }
+}

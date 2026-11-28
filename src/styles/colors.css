@@ -1,0 +1,76 @@
+.barbero-bg-color,
+section.barbero-bg-color,
+.barbero-btn-main,
+#mainmenu li li a.barbero-menu-item:hover,
+#mainmenu ul li:hover > a.barbero-menu-item,
+.barbero-widget-tags li a,
+.barbero-lds-roller div:after,
+#mainmenu ul li b,
+.owl-dot.active,
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+}
+::-moz-selection {
+    color: #ffffff;
+    background: var(--secondary-color);
+}
+
+::selection {
+    color: #ffffff;
+    background: var(--secondary-color);
+}
+
+.barbero-btn-main.barbero-bg-color {
+    background: var(--primary-color);
+}
+
+.barbero-id-color,
+h1.barbero-id-color,
+h2.barbero-id-color,
+h3.barbero-id-color,
+h4.barbero-id-color,
+header.barbero-smaller #mainmenu a.barbero-menu-item.barbero-menu-item--active,
+address span strong,
+.barbero-widget-tags li a,
+.barbero-crumb li .barbero-menu-item--active,
+#mainmenu li a.barbero-menu-item:after {
+    color: var(--primary-color);
+}
+
+footer .barbero-widget a:hover {
+    color: var(--secondary-color);
+}
+
+#mainmenu li li a.barbero-menu-item:hover,
+#mainmenu ul li:hover > a.barbero-menu-item,
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > .active > a:hover,
+.pagination > .active > span:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span:focus,
+.page-item.active .page-link {
+    background: var(--secondary-color);
+}
+
+section.barbero-dark {
+    background: rgba(var(--primary-color-rgb), 0.98);
+}
+
+.barbero-dark-scheme .pagination li.active a {
+    border-color: var(--secondary-color);
+}
+
+.barbero-form-border input[type='text']:focus,
+.barbero-form-border textarea:focus,
+.barbero-form-border input[type='date']:focus,
+.barbero-form-border select:focus {
+    webkit-box-shadow: 0px 0px 0px 4px rgba(var(--primary-color-rgb), 0.3);
+    -moz-box-shadow: 0px 0px 0px 4px rgba(var(--primary-color-rgb), 0.3);
+    box-shadow: 0px 0px 0px 4px rgba(var(--primary-color-rgb), 0.3);
+}
+
+header #mainmenu a.barbero-menu-item span,
+header.barbero-transparent #mainmenu a.barbero-menu-item span {
+    border-bottom-color: var(--secondary-color);
+}
