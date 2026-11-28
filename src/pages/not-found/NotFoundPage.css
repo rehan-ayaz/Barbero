@@ -1,0 +1,103 @@
+.barbero-not-found {
+    min-height: 100svh;
+    min-height: 100vh;
+    padding: 150px 0 100px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.barbero-not-found-card {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.barbero-not-found-code {
+    font-family: var(--heading-font);
+    font-size: clamp(82px, 14vw, 148px);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--primary-color);
+    margin-bottom: 18px;
+}
+
+.barbero-not-found-title {
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.barbero-not-found-desc {
+    max-width: 540px;
+    margin: 0 auto 32px;
+    color: var(--body-font-color-bg-dark);
+}
+
+.barbero-not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+}
+
+a.barbero-btn-outline,
+a.barbero-btn-outline:visited,
+a.barbero-btn-outline:focus {
+    display: inline-block;
+    padding: var(--btn-padding);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--btn-rounded);
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--btn-font-family);
+    font-size: var(--btn-font-size);
+    font-weight: var(--btn-font-weight);
+    letter-spacing: var(--btn-letter-spacing);
+    line-height: 30px;
+    text-transform: var(--btn-text-transform);
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+a.barbero-btn-outline:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.barbero-not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.barbero-not-found-links a {
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.2s ease;
+}
+
+.barbero-not-found-links a:hover {
+    color: var(--primary-color);
+}
+
+@media (max-width: 767px) {
+    .barbero-not-found {
+        padding: 120px 0 80px;
+    }
+
+    .barbero-not-found-desc {
+        margin-bottom: 26px;
+    }
+}

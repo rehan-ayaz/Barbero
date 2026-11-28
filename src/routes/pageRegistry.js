@@ -7,6 +7,7 @@ import { BarberoGalleryPage } from '../pages/gallery/GalleryPage';
 import { BarberoBookingPage } from '../pages/booking/BookingPage';
 import { BarberoBlogPage } from '../pages/blog/BlogPage';
 import { BarberoArticlePage } from '../pages/blog/ArticlePage';
+import { BarberoNotFoundPage } from '../pages/not-found/NotFoundPage';
 
 export const barberoPageRegistry = {
     home: BarberoHomePage,
@@ -18,4 +19,5 @@ export const barberoPageRegistry = {
     booking: BarberoBookingPage,
     blog: BarberoBlogPage,
     article: BarberoArticlePage,
+    notFound: BarberoNotFoundPage,
 };

@@ -10,7 +10,7 @@ export function BarberoApp({ page }) {
     useBarberoSite();
 
     return (
-        <BarberoMainLayout activePage={route.parent ?? route.id}>
+        <BarberoMainLayout activePage={route.parent ?? (route.hidden ? null : route.id)}>
             <Page />
         </BarberoMainLayout>
     );

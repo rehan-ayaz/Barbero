@@ -127,9 +127,28 @@ class BarberoHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(length))
         self.send_header("Cache-Control", cache_control)
         self.end_headers()
-        f.seek(start)
+        if self.command != "HEAD":
+            f.seek(start)
         self._range_remaining = length
         return f
+
+    def send_error(self, code, message=None, explain=None):
+        if code == 404:
+            pathname = self.path.partition("?")[0]
+            ext = os.path.splitext(pathname)[1].lower()
+            not_found_path = os.path.join(self.directory, "404.html")
+            if ext in {"", ".html", ".htm"} and os.path.isfile(not_found_path):
+                with open(not_found_path, "rb") as f:
+                    body = f.read()
+                self.send_response(404, "Not Found")
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(body)
+                return
+        super().send_error(code, message, explain)
 
     def copyfile(self, source, outputfile):
         remaining = getattr(self, "_range_remaining", None)
